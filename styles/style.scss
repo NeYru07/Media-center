@@ -1,0 +1,887 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Rufina:wght@400;700&family=Russo+One&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 0.833vw;
+  overflow-x: hidden;
+  font-family:
+    "Montserrat",
+    "Russo One",
+    "Rufina",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  width: 100%;
+  align-items: center;
+}
+
+// veriables
+$px24: 1.5rem;
+$px26: 1.625rem;
+$px32: 2rem;
+$px36: 2.25rem;
+$px40: 2.5rem;
+$px48: 3rem;
+$px64: 4rem;
+$px96: 6rem;
+
+@mixin shadow {
+  box-shadow: 0 0 0.75rem #00000025;
+}
+
+header {
+  margin: 1.9375rem 2.0938rem 3.625rem 2.0938rem;
+  display: flex;
+  justify-content: space-between;
+  width: 115.8125rem;
+  height: 6.25rem;
+  padding: 0 0.875rem;
+  border-radius: 2.5rem;
+  background-color: #f5f5f5;
+  align-items: center;
+  position: sticky;
+  top: 0.75rem;
+  z-index: 1000;
+  @include shadow;
+
+  .logo {
+    width: 11.0625rem;
+    height: 5.6875rem;
+    padding: 0.3125rem 3rem;
+    border-radius: 2.5rem;
+    background-color: #c8ec4a;
+
+    .svg-logo {
+      width: 5.0625rem;
+      height: 5.0625rem;
+    }
+  }
+
+  nav {
+    display: flex;
+    gap: 2.5rem;
+
+    a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: $px24;
+      color: #1c1c1c;
+      transition: 150ms ease-in;
+
+      &:hover {
+        transform: scale(1.02);
+        color: #000000;
+      }
+      &:active {
+        transform: scale(1);
+        color: #c8ec4a;
+      }
+    }
+  }
+
+  button {
+    border: none;
+    border-radius: 2.5rem;
+    padding: 1.25rem 5rem;
+    background-color: #272727;
+    font-weight: 600;
+    font-size: 2rem;
+    color: #ffffff;
+    transition: 150ms ease-in;
+
+    &:hover {
+      cursor: pointer;
+      background-color: #000000;
+    }
+    &:active {
+      transform: scale(0.99);
+    }
+  }
+}
+
+main {
+  width: 114.4375rem;
+  height: 42.4688rem;
+  position: relative;
+  border-radius: 3.75rem;
+  background-image: url(../assets/images/Rectangle-bg.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  margin-left: 2.625rem;
+
+  h1 {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: $px48;
+    width: 59.9375rem;
+    position: absolute;
+    top: 12.8125rem;
+    left: 2.3125rem;
+  }
+
+  img {
+    width: 63.75rem;
+    height: 44rem;
+    position: absolute;
+    top: -1.5rem;
+    left: 53.375rem;
+  }
+
+  button {
+    background-color: #c8ec4a;
+    color: #272727;
+    border: none;
+    border-radius: 2.5625rem;
+    padding: 0.4063rem 0.6875rem 0.4063rem 3.1875rem;
+    display: flex;
+    gap: 2.4375rem;
+    align-items: center;
+    font-family: "Russo One";
+    font-weight: 400;
+    font-size: $px40;
+    position: absolute;
+    top: 36.5rem;
+    left: 1.5rem;
+    @include shadow;
+    transition: 150ms ease-in;
+
+    &:hover {
+      cursor: pointer;
+      background-color: #c6e262;
+    }
+
+    &:active {
+      transform: scale(0.99);
+      background-color: #272727;
+      color: #ffffff;
+    }
+
+    svg {
+      width: 6rem;
+      height: 4.875rem;
+    }
+  }
+}
+
+.block-2 {
+  width: 120rem;
+  height: fit-content;
+  margin-top: 4.5938rem;
+  padding: 2.5625rem 2.5rem;
+  background-color: #f7f4f4;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+
+  h2 {
+    border: 0.1875rem solid #000;
+    padding: 1.25rem 3.375rem;
+    border-radius: 2.5rem;
+    font-family: "Russo One";
+    font-weight: 400;
+    font-size: $px40;
+    width: fit-content;
+  }
+
+  h1 {
+    font-family: "Rufina", "Montserrat", sans-serif;
+    font-weight: 700;
+    font-size: $px48;
+    color: #272727;
+  }
+
+  .flex-block {
+    max-width: 115rem;
+    height: fit-content;
+    padding: 0 2.125rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+
+    .card {
+      width: 54.125rem;
+      height: 25.4375rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      gap: 0.625rem;
+      padding: 1.25rem 2.5rem;
+      background-color: #ffffff;
+      border-radius: 2.125rem;
+      @include shadow;
+
+      .card-head {
+        width: 48.625rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: fit-content;
+
+        h3 {
+          font-weight: 700;
+          font-size: $px36;
+        }
+
+        svg {
+          width: 6rem;
+          height: 4.5625rem;
+        }
+      }
+
+      p {
+        width: 34.4375rem;
+        height: fit-content;
+        font-family: "Rufina", "Montserrat";
+        font-weight: 400;
+        font-size: $px26;
+        color: #272727;
+      }
+
+      p:nth-child(2) {
+        width: 30.875rem;
+      }
+
+      .music-speaker {
+        width: 24.8125rem;
+        height: 21.25rem;
+        position: absolute;
+        top: 5.8125rem;
+        left: 29.5rem;
+      }
+
+      .iphone {
+        position: absolute;
+        top: 0;
+        left: 16.5rem;
+        width: 40.0625rem;
+        height: auto;
+      }
+
+      .megaphone {
+        width: 19.6875rem;
+        height: auto;
+        position: absolute;
+        top: 3.4375rem;
+        left: 34.75rem;
+      }
+
+      .old-computer {
+        width: 29.1875rem;
+        height: auto;
+        position: absolute;
+        top: 8rem;
+        left: 26.25rem;
+      }
+    }
+  }
+}
+
+.left-wave {
+  width: 14.125rem;
+  height: 8.6875rem;
+  position: absolute;
+  top: 163.5625rem;
+  left: -4.1875rem;
+  z-index: -50;
+}
+
+.central-wave {
+  width: 43.375rem;
+  height: 25rem;
+  position: absolute;
+  top: 135rem;
+  left: 37.9375rem;
+  z-index: -50;
+}
+
+.right-wave {
+  width: 15.3438rem;
+  height: 16.875rem;
+  position: absolute;
+  top: 147.1875rem;
+  left: 107.4688rem;
+  z-index: -50;
+}
+
+.block-3 {
+  width: fit-content;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 2.125rem;
+  margin-top: 4.3125rem;
+
+  h1 {
+    font-family: "Russo One";
+    font-weight: 400;
+    font-size: $px96;
+    color: #272727;
+    padding-left: 1.5rem;
+    width: 100%;
+  }
+
+  .talants {
+    display: flex;
+    gap: 2.125rem;
+    flex-wrap: wrap;
+
+    .talant-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9375rem;
+      background-color: #ffffff;
+      border-radius: 3.75rem;
+      width: 31.625rem;
+      height: 42.4375rem;
+      box-shadow: 0.25rem 0.25rem 1rem #16161640;
+      padding: 0.75rem 0.625rem 1.3125rem 0.625rem;
+
+      img {
+        position: relative;
+        width: 30.3125rem;
+        height: 23.5625rem;
+      }
+
+      .talant-name {
+        width: fit-content;
+        height: fit-content;
+        background-color: #ffffff;
+        padding: 0.4375rem 1rem;
+        border-radius: 0.8125rem;
+        font-weight: 600;
+        font-size: 1.125rem;
+        position: absolute;
+        margin-left: 1.875rem;
+        margin-top: 1.0625rem;
+      }
+
+      .talant-card-text {
+        display: flex;
+        flex-direction: column;
+        gap: 0.625rem;
+        margin-left: 2.25rem;
+        h3 {
+          font-weight: 500;
+          font-size: $px36;
+        }
+
+        p {
+          width: 100%;
+          font-weight: 500;
+          font-size: 1.25rem;
+          color: #656565;
+        }
+      }
+      button {
+        margin-top: auto;
+        padding: 0 0 0 4.6875rem;
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        font-size: $px36;
+        background-color: #e8e5e5;
+        border-radius: 2.5625rem;
+        border: none;
+        align-items: center;
+        transition: 150ms ease-in;
+
+        svg {
+          width: 6rem;
+          height: 4.75rem;
+        }
+
+        &:hover {
+          cursor: pointer;
+          background-color: #b6b6b6;
+        }
+        &:active {
+          transform: scale(0.99);
+          background-color: #c8ec4a;
+        }
+      }
+      .grey:active {
+        background-color: #272727;
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+.block-4 {
+  width: 114.375rem;
+  height: 78.375rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-top: 7.4375rem;
+  border-radius: 2.5rem;
+  background-color: #c8ec4a;
+  overflow: hidden;
+  @include shadow;
+
+  h2 {
+    width: fit-content;
+    margin: 2.9375rem 0 0 2.4375rem;
+    padding: 1.25rem 3.375rem;
+    background-color: #ffffff;
+    border-radius: 2.5rem;
+    font-family: "Russo One";
+    font-weight: 400;
+    font-size: $px40;
+  }
+
+  h1 {
+    margin: 2.375rem 0 0 3.5625rem;
+    font-weight: 400;
+    font-family: "Russo One";
+    font-size: $px64;
+  }
+
+  .marg-1 {
+    margin: 5.375rem 0 2.8125rem 1.4375rem;
+  }
+
+  .marg-2 {
+    margin-right: 1.25rem;
+    margin-left: 39.3125rem;
+  }
+
+  .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.8125rem;
+    width: fit-content;
+    height: fit-content;
+
+    .step-card {
+      width: 35.9375rem;
+      height: 22.125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4.125rem;
+      background-color: #ffffff;
+      border-radius: 2.5rem;
+      padding: 0.875rem 1.0625rem 3.375rem 1.0625rem;
+      @include shadow;
+
+      h2 {
+        margin: 0;
+        width: fit-content;
+        height: fit-content;
+        padding: 0.0625rem 2.2813rem;
+        border-radius: 2.5rem;
+        background-color: #272727;
+        font-family: "Russo One";
+        font-weight: 400;
+        font-size: $px40;
+        color: #ffffff;
+      }
+
+      .steps-text {
+        width: 100%;
+        height: fit-content;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+
+        h3 {
+          font-weight: 600;
+          font-size: $px32;
+        }
+        p {
+          font-weight: 500;
+          font-size: 1.25rem;
+          color: #656565;
+        }
+      }
+    }
+  }
+  .cursor {
+    width: 35.3125rem;
+    height: auto;
+    position: absolute;
+    top: 0;
+    left: 79rem;
+  }
+
+  .planet {
+    width: 35rem;
+    height: auto;
+    position: absolute;
+    top: 41.4375rem;
+    left: 0;
+  }
+}
+
+.block-5 {
+  width: 114.5rem;
+  height: 51.375rem;
+  background-color: #f7f4f4;
+  border-radius: 2.5rem;
+  position: relative;
+  margin-top: 1.8125rem;
+
+  h1 {
+    position: absolute;
+    top: 1.8125rem;
+    left: 4.5625rem;
+    font-family: "Russo One";
+    font-weight: 400;
+    font-size: $px64;
+  }
+
+  .social-media-card {
+    width: 24.1875rem;
+    height: 23.125rem;
+    background-color: #272727;
+    border-radius: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    h3 {
+      font-family: "Russo One";
+      font-weight: 400;
+      font-size: 3rem;
+      color: #fff;
+    }
+    .h3-vk {
+      margin: 1.4375rem 0 0 1.4375rem;
+      position: absolute;
+    }
+    .vk-img {
+      width: 12.5625rem;
+      height: auto;
+      position: absolute;
+      top: 10.6875rem;
+      left: 12.125rem;
+    }
+
+    .h3-ok {
+      font-size: $px40;
+      position: absolute;
+      top: 6.6875rem;
+      left: 0.25rem;
+      transform: rotate(-23deg);
+      color: #c8ec4a;
+    }
+    .ok-img {
+      border-radius: 2.625rem;
+      width: 12.15rem;
+      height: auto;
+      position: absolute;
+      top: 10.125rem;
+      left: 12.125rem;
+    }
+
+    .h3-max {
+      color: #272727;
+      position: absolute;
+      top: 2rem;
+      left: 2.25rem;
+    }
+    .paper-clip {
+      width: 8.75rem;
+      height: auto;
+      position: absolute;
+      top: -7rem;
+      left: 16.5rem;
+    }
+    .MAX-img {
+      width: 11.75rem;
+      height: auto;
+      position: absolute;
+      top: 12.2rem;
+      left: 12.4rem;
+    }
+
+    .h3-tg {
+      color: #c8ec4a;
+      position: absolute;
+      top: 1.1875rem;
+      left: 3.5rem;
+    }
+    .tg-image {
+      width: 12.0625rem;
+      height: auto;
+      position: absolute;
+      top: 10.25rem;
+      left: 12.375rem;
+    }
+
+    p {
+      background-color: #fff;
+      border-radius: 2.5rem;
+      padding: 0.5625rem 1rem;
+      font-family: "Russo One";
+      font-weight: 400;
+      font-size: 1.25rem;
+      width: fit-content;
+      margin: 82% 0 1.4375rem 1.4375rem;
+    }
+  }
+  .vk-card {
+    position: absolute;
+    top: 16.8125rem;
+    left: 4.5625rem;
+  }
+  .ok-card {
+    position: absolute;
+    top: 26.4375rem;
+    left: 30.75rem;
+  }
+  .max-card {
+    position: absolute;
+    top: 13.625rem;
+    left: 56.9375rem;
+    background-color: #c8ec4a;
+    overflow: visible;
+  }
+  .tg-card {
+    position: absolute;
+    top: 21rem;
+    left: 83.125rem;
+  }
+}
+
+.about-us {
+  width: 114.875rem;
+  height: fit-content;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3.75rem;
+
+  .left-text-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6.8125rem;
+    width: 48.4375rem;
+    height: fit-content;
+
+    h1 {
+      font-family: "Russo One";
+      font-weight: 400;
+      font-size: $px96;
+    }
+
+    .text-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      h3 {
+        font-family: "Russo One";
+        font-weight: 400;
+        font-size: $px40;
+        color: #272727;
+      }
+
+      p {
+        font-weight: 500;
+        font-size: $px32;
+        color: #272727;
+      }
+    }
+  }
+  img {
+    width: 53.1875rem;
+    height: auto;
+  }
+}
+
+.block-7 {
+  width: 100%;
+  height: 49.25rem;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  padding: 4.8125rem 0 4.8125rem 7.3125rem;
+  background-color: #f7f4f4;
+  margin-top: 6.5625rem;
+  position: relative;
+
+  .form-block {
+    width: 44.6875rem;
+    height: fit-content;
+    background-color: #fff;
+    border-radius: 2.5rem;
+    padding: 2.75rem 2.25rem;
+
+    .padding-block {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5625rem;
+      align-items: center;
+
+      h1 {
+        font-weight: 700;
+        font-size: $px64;
+        line-height: 2.5rem;
+        color: #c8ec4a;
+      }
+
+      form {
+        width: 37.3125rem;
+        height: fit-content;
+        display: flex;
+        flex-direction: column;
+        gap: 2.0625rem;
+        input,
+        textarea {
+          width: inherit;
+          height: 3.1875rem;
+          border: 0.125rem solid #ababab;
+          padding: 1.0625rem 1.6875rem;
+          border-radius: 2rem;
+          transition: 150ms ease-in;
+          font-size: 1rem;
+
+          &:hover {
+            border-color: #666666;
+          }
+          &:focus {
+            outline: solid 0.125rem #c8ec4a;
+            border: none;
+            box-shadow: 0 0 0.75rem #c9ec4a3d;
+          }
+        }
+        textarea {
+          height: 9.4375rem;
+          resize: none;
+        }
+      }
+    }
+    button {
+      width: 37.25rem;
+      height: 4.625rem;
+      background-color: #272727;
+      border-radius: 2rem;
+      border: none;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      text-transform: uppercase;
+      transition: 150ms ease-in;
+
+      &:hover {
+        cursor: pointer;
+        background-color: #000000;
+      }
+      &:active {
+        transform: scale(0.99);
+      }
+    }
+  }
+  img {
+    position: absolute;
+    width: 59.4375rem;
+    height: auto;
+    top: 0.625rem;
+    left: 60rem;
+  }
+}
+
+footer {
+  width: 114.1875rem;
+  height: fit-content;
+  margin: 2.1875rem 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 1.125rem 3rem 1.125rem 1.25rem;
+  border: 0.1875rem solid #e4e4e4;
+  background-color: #ffffff80;
+  border-radius: 2rem;
+
+  .footer-h1 {
+    font-weight: 500;
+    font-size: 1.125rem;
+  }
+
+  .info {
+    width: 29.125rem;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+
+    p {
+      width: 100%;
+      height: 3.5rem;
+      border-bottom: 0.0625rem solid #e4e4e4;
+      font-size: 1rem;
+      color: #797979;
+    }
+    h2 {
+      font-size: 1rem;
+      font-weight: 400;
+    }
+  }
+
+  .contacts {
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8125rem;
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      .link {
+        width: 100%;
+        height: fit-content;
+        display: flex;
+        gap: 0.8125rem;
+        align-items: center;
+
+        a {
+          text-decoration: none;
+          font-weight: 400;
+          font-size: 1rem;
+          color: #797979;
+          transition: 150ms ease-in;
+          &:hover {
+            color: #000;
+          }
+
+          svg path:hover {
+            transition: 150ms ease-in;
+            stroke: #000;
+          }
+        }
+        .TG {
+          width: 1rem;
+          height: 0.875rem;
+        }
+        .VK {
+          width: 1rem;
+          height: 0.6875rem;
+        }
+        .RT {
+          width: 1.5rem;
+          height: 1.5rem;
+        }
+      }
+      .link:nth-child(3) {
+        gap: 0.375rem;
+      }
+    }
+  }
+}
